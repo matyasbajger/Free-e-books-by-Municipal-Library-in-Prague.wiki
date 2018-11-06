@@ -16,15 +16,17 @@ However, this set "ebook" contain all e-books in the catalogue. The result must 
 Main script for harvesting, processing and import is *eknihy_mlp_harvest.csh*, which uses the script *pyoaiharvester* for OAI-PMH harvesting. Download and save these files somewhere on server to your directory with custom scripts, might in special subdirectory. After first run, two new subdirectories will be created there: ./log with log files and ./data with harvested data.
 
 Edit the script `eknihy_mlp_harvest.csh` and modify general parameters in lines 26-36 according to your system state:
-`#uvodni parametry`
-`set bib_base="XXX01" #ALEPH target BIB base, uppercase`
-`set oai_url='http://web2.mlp.cz/cgi/oai' #OAI address, no change needed`
-`set oai_set="ebook" #set for harvesting, no change needed`
-`set oai_format="marc21" #metadata format, resp. metadataPrefix for OAI harvesting, no change needed`
-`set script_home_dir="/exlibris/aleph/matyas/eknihy_mlp" #directory, where this script is stored and where also a file eknihy_mlp_harvest.last_harvest with last harvest timestamp is looked for when actualising collection`
-`set saxon_path='/exlibris/product/saxon/saxon9he.jar' #path and filename to Saxon. Minimal version is Saxon 9 HE`
-`set bas_field_value='MKPfree' #value that is inserted to records to BAS fields. Can be used for filtering these record or creating logical base from them`
-`set admin_email='aleph.administrator@library.cz' #if set, import results and errors are set to this address`
-`set cataloger_email='smekalova@svkos.cz' #if set, short results (not log) and new records are send to this address`
-`#konec parametru k nastaveni`
+    `#uvodni parametry`
+    `set bib_base="XXX01" #ALEPH target BIB base, uppercase`
+    `set oai_url='http://web2.mlp.cz/cgi/oai' #OAI address, no change needed`
+    `set oai_set="ebook" #set for harvesting, no change needed`
+    `set oai_format="marc21" #metadata format, resp. metadataPrefix for OAI harvesting, no change needed`
+    `set script_home_dir="/exlibris/aleph/matyas/eknihy_mlp" #directory, where this script is stored and where also a file eknihy_mlp_harvest.last_harvest with last harvest timestamp is looked for when actualising collection`
+    `set saxon_path='/exlibris/product/saxon/saxon9he.jar' #path and filename to Saxon. Minimal version is Saxon 9 HE`
+    `set bas_field_value='MKPfree' #value that is inserted to records to BAS fields. Can be used for filtering these record or creating logical base from them`
+    `set admin_email='aleph.administrator@library.cz' #if set, import results and errors are set to this address`
+    `set cataloger_email='smekalova@svkos.cz' #if set, short results (not log) and new records are send to this address`
+    `#konec parametru k nastaveni`
+
+
 
