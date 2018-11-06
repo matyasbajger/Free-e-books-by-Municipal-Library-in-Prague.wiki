@@ -1,6 +1,6 @@
 Welcome to the Free-e-books-by-Municipal-Library-in-Prague wiki!
 
-## Acknowledgement
+## Acknowledgements
 I am obliged to give my thanks to Vojtěch Vojtíšek from [Municipal Library in Prague](https://www.mlp.cz), who gave me information about these e-books and how to access them.
 Big thanks also to Mark Phillipd vphill, who wrote [pyoaiharvester](https://github.com/vphill/pyoaiharvester) used in this process.
 
@@ -13,7 +13,7 @@ This collection is described in Municipal Library in Prague catalogue and can be
 However, this set "ebook" contain all e-books in the catalogue. The result must be than filter to record with publisher "Municipal Library in Prague" ("Mestska knihovna v Praze") or alike to get this collection of free e-books.
 
 ## Harvest and import to ALEPH
-Main script for harvesting, processing and import is *eknihy_mlp_harvest.csh*, which uses the script *pyoaiharvester* for OAI-PMH harvesting. Download and save these files somewhere on server to your directory with custom scripts, might in special subdirectory. After first run, two new subdirectories will be created there: ./log with log files and ./data with harvested data.
+Main script for harvesting, processing and import is *eknihy_mlp_harvest.csh*, which uses the script *pyoaiharvester* for OAI-PMH harvesting, and `marcxml_ind_sort.xslt` for conversion from MarcXML to Aleph Sequential Format. Download and save these files somewhere on server to your directory with custom scripts, might in special subdirectory. After first run, two new subdirectories will be created there: ./log with log files and ./data with harvested data.
 
 Edit the script `eknihy_mlp_harvest.csh` and modify general parameters in lines 26-36 according to your system state:
     `#uvodni parametry`
@@ -39,17 +39,46 @@ Edit the script `eknihy_mlp_harvest.csh` and modify general parameters in lines 
     `#konec parametru k nastaveni`
 
 The script `eknihy_mlp_harvest.csh` can be run in two or three modes:
+
 1. Full harvest - run it with argument "full" : `./eknihy_mlp_harvest.csh full`
+
 2. Update
+
     i. since last update, when timestamp of last update is stored and looked for in file `eknihy_mlp_harvest.csh`. Run the script with no argument: `./eknihy_mlp_harvest.csh full`
+
     ii. since any date - run the script with argument "akt" and date YYYY-MM-DD : `./eknihy_mlp_harvest.csh akt yyyy-mm-dd`
 
+### Workflow of the script
+1. OAI-PMH Harvest
+   
+   1.1. check of harvest result
+
+2. Conversion from Marc21slim (XML) to Aleph Sequential Format.
+   
+   2.1. If using ALEPH up to version 23 RC3025, the conversion procedure file-02 requires field indicators as xml attributes in this order: Indicator 1, Indicator 2. XSLT transformation `marcxml_ind_sort.xslt` is run to sort xml datafield arguments in this order. This has been corrected by Exlibris in ALEPH version 23, rep_change 003025. This xslt transformation can be ommited and removed from this script than.
+
+    2.2. Conversion to Aleph Sequiential Format using Aleph procedure p-file-02
+
+3. Filtering records where publisher (field 260,264) is something like 'Mestska knihovna v Praze' by regular expression '26[04].. L .\+M.\+stsk.\+ knihovn.\+ Pra[hz]'
+
+4. Modification of records
+    
+    4.1. Field 001 is changed to value - prefix "mlp" + ID Number od the Municipal Libary in Prague
+    
+    4.2. Fields 856 with link to domain search.mlp.cz are removed - they link to Municipal Libary in Prague catalogue, not full texts of e-books
+
+5. Matching and import to ALEPH
+    
+    5.1. Processed records are compared to records in ALEPH BIB base. 
 
 
+TODO pro match MLPID se musi nastavit
 
+Coming soon:
 
-
-Workflow of the script
 Schedule of running
 Dependencies, requirements
+ALEPH version 20-23, Saxon - min. version 9 HE, OAI harvester in Python (included here)
+
+
 Author
