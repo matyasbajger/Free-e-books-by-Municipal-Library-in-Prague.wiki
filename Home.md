@@ -64,7 +64,7 @@ The script `eknihy_mlp_harvest.csh` can be run in two or three modes:
 
 2. Update
 
-    i. since last update, when timestamp of last update is stored and looked for in file `eknihy_mlp_harvest.csh`. Run the script with no argument: `./eknihy_mlp_harvest.csh full`
+    i. since last update, when timestamp of last update is stored and looked for in file `eknihy_mlp_update.timestamp`. Run the script with no argument: `./eknihy_mlp_harvest.csh full`
 
     ii. since any date - run the script with argument "akt" and date YYYY-MM-DD : `./eknihy_mlp_harvest.csh akt yyyy-mm-dd`
 
