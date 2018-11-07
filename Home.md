@@ -1,7 +1,7 @@
-Welcome to the Free-e-books-by-Municipal-Library-in-Prague wiki!
+Free e-books published by Municipal Library in Prague - import to ALEPH
 
 ## Acknowledgements
-I am obliged to give my thanks to Vojtěch Vojtíšek from [Municipal Library in Prague](https://www.mlp.cz), who gave me information about these e-books and how to access them.
+I am obliged to give my thanks to Vojtěch Vojtíšek from [Municipal Library in Prague](https://www.mlp.cz) - MLP, who gave me information about these e-books and how to access them.
 Big thanks also to Mark Phillipd vphill, who wrote [pyoaiharvester](https://github.com/vphill/pyoaiharvester) used in this process.
 
 ## Introduction
@@ -16,6 +16,7 @@ However, this set "ebook" contain all e-books in the catalogue. The result must 
 Main script for harvesting, processing and import is *eknihy_mlp_harvest.csh*, which uses the script *pyoaiharvester* for OAI-PMH harvesting, and `marcxml_ind_sort.xslt` for conversion from MarcXML to Aleph Sequential Format. Download and save these files somewhere on server to your directory with custom scripts, might in special subdirectory. After first run, two new subdirectories will be created there: ./log with log files and ./data with harvested data.
 
 Edit the script `eknihy_mlp_harvest.csh` and modify general parameters in lines 26-36 according to your system state:
+  
     #uvodni parametry
     set bib_base="XXX01" #ALEPH target BIB base, uppercase
     set oai_url='http://web2.mlp.cz/cgi/oai' #OAI address, no change needed
@@ -27,6 +28,15 @@ Edit the script `eknihy_mlp_harvest.csh` and modify general parameters in lines 
     set admin_email='aleph.administrator@library.com' #if set, import results and errors are set to this address
     set cataloger_email='cataloguer@library.com' #if set, short results (not log) and new records are send to this address
     #konec parametru k nastaveni
+
+
+You need to set new matching in your BIB base for Municipal Lib. Prague ID stored in field 001. To you BIB base `$data_tab/tab_match` add followinf line:
+
+     CNB   match_doc_gen                  TYPE=IND,TAG=015,SUBFIELD=a,CODE=CNB
+
+
+
+***
 
 The script `eknihy_mlp_harvest.csh` can be run in two or three modes:
 
@@ -59,11 +69,14 @@ The script `eknihy_mlp_harvest.csh` can be run in two or three modes:
 
 5. Matching and import to ALEPH
     
-    5.1. Processed records are compared to records in ALEPH BIB base. 
+    5.1. Processed records are compared to records in ALEPH BIB base - **match against Municipal Lib. Prague ID** stored in field 001. For this, you must set `tab_match` in BIB base - see above. For records with 1 match - field 856 with links to ebook texts are updated.  Records with more than 1 match are noticed in log (this also in following matches), no match goes on ...
+    5.2. Processed records are compared to records in ALEPH BIB base - **match CNB No.** (Number of Czech National Bibliography). Fields 856 in records with 1 match would be updated. Still, these ebook records have no "CNB No" as to current state (2018 Nov. 11). 
+    5.3. Processed records are compared to records in ALEPH BIB base - **match against ISBN** stored in field 001. For this, you must set `tab_match` in BIB base - see above. For records with 1 match - field 856 with links to ebook texts are updated.  Records with more than 1 match are noticed in log, no match goes on ...
 
 
-TODO pro match MLPID se musi nastavit
+TODO tab_match pro dalsi matche
 
+TODO fix MLPEB
 Coming soon:
 
 Schedule of running
